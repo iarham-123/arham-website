@@ -6,6 +6,16 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
+  "routes": [
+    {
+      "pattern": "arham.net.au",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.arham.net.au",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {
