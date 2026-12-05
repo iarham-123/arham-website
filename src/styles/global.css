@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #05080a;
+  --color-obsidian-light: #0a1116;
+  --color-emerald-glow: #10b981;
+  --color-teal-deep: #0d9488;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #05080a;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.14), transparent),
+      radial-gradient(circle at 85% 30%, rgba(13, 148, 136, 0.1), transparent 45%);
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* Sleek Console Glass Surfaces */
+.console-glass {
+  background: linear-gradient(145deg, rgba(16, 26, 33, 0.72), rgba(7, 12, 16, 0.88));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(16, 185, 129, 0.16);
+  box-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.console-glass-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.console-glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.8),
+    0 0 32px -6px rgba(16, 185, 129, 0.24),
+    inset 0 1px 0 0 rgba(16, 185, 129, 0.18);
+}
+
+/* Subtle HUD Grid */
+.hud-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.045) 1px, transparent 1px);
+}
+
+/* HUD Corner Brackets */
+.hud-brackets {
+  position: relative;
+}
+.hud-brackets::before,
+.hud-brackets::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.hud-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid rgba(16, 185, 129, 0.65);
+  border-left: 2px solid rgba(16, 185, 129, 0.65);
+  border-top-left-radius: 6px;
+}
+.hud-brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid rgba(13, 148, 136, 0.65);
+  border-right: 2px solid rgba(13, 148, 136, 0.65);
+  border-bottom-right-radius: 6px;
+}
+
+/* Keyframe Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 4s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Markdown Prose for Blog Posts */
+.prose-arham {
+  color: #cbd5e1;
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+.prose-arham h2 {
+  font-family: var(--font-display);
+  color: #f8fafc;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
+}
+.prose-arham h3 {
+  font-family: var(--font-display);
+  color: #34d399;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+.prose-arham p {
+  margin-bottom: 1.25rem;
+}
+.prose-arham ul, .prose-arham ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+.prose-arham ul {
+  list-style-type: disc;
+}
+.prose-arham li {
+  margin-bottom: 0.45rem;
+}
+.prose-arham strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+.prose-arham blockquote {
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.06);
+  padding: 0.9rem 1.25rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  margin: 1.5rem 0;
+  color: #e2e8f0;
+  font-style: italic;
+}
+.prose-arham code {
+  font-family: var(--font-mono);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  font-size: 0.9em;
+}

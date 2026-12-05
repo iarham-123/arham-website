@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Gamepad2, ArrowLeft } from 'lucide-astro';
+---
+
+<BaseLayout title="404 | Respawn Point">
+  <section class="mx-auto max-w-2xl px-4 py-24 text-center">
+    <div class="console-glass rounded-3xl p-10 hud-brackets">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mb-6">
+        <Gamepad2 class="w-7 h-7 text-emerald-400" />
+      </div>
+      <div class="font-mono text-xs uppercase tracking-[0.25em] text-emerald-400 mb-2">
+        ERROR 404 // OUT OF BOUNDS
+      </div>
+      <h1 class="font-display text-4xl font-extrabold text-white">Page Not Found</h1>
+      <p class="mt-3 text-slate-300">
+        Looks like you wandered off the map. Hit respawn to head back home!
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-display font-bold text-sm"
+      >
+        <ArrowLeft class="w-4 h-4" />
+        <span>Respawn Home</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

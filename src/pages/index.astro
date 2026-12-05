@@ -1,0 +1,412 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HudSvgArtwork from '../components/HudSvgArtwork.astro';
+import { Image } from 'astro:assets';
+import heroPortrait from '../assets/images/arham-hero.jpg';
+import aboutPortrait from '../assets/images/arham-about.jpg';
+import { getCollection } from 'astro:content';
+import {
+  Sparkles,
+  Gamepad2,
+  Youtube,
+  Cpu,
+  ArrowRight,
+  Layers,
+  Home,
+  Trophy,
+  BookOpen,
+  Zap,
+  Code2,
+} from 'lucide-astro';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const games = [
+  {
+    name: 'GTA 5',
+    genre: 'Open World • Action',
+    highlight: 'Exploring massive open worlds, custom missions, and cinematic stunts.',
+    badge: 'OPEN WORLD',
+  },
+  {
+    name: 'Fortnite',
+    genre: 'Battle Royale • Creative',
+    highlight: 'Fast-paced builds, squad strategies, and clean HUD reflex gameplay.',
+    badge: 'COMPETITIVE',
+  },
+  {
+    name: 'Minecraft',
+    genre: 'Sandbox • Architecture',
+    highlight: 'Designing mega-bases, redstone logic, and custom survival worlds.',
+    badge: 'SANDBOX',
+  },
+];
+
+const focusBars = [
+  { label: 'AI Learning & Building Apps', level: 92 },
+  { label: 'Gaming (GTA 5 • Fortnite • Minecraft)', level: 96 },
+  { label: 'YouTube & Content Creation', level: 88 },
+  { label: 'Soccer & Cricket', level: 94 },
+];
+---
+
+<BaseLayout title="Arham | Gamer, YouTuber & AI Creator">
+  <!-- HERO SECTION -->
+  <section class="relative mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl console-glass hud-brackets min-h-[540px] lg:min-h-[600px] flex items-center">
+      <!-- Hero Background Portrait -->
+      <div class="absolute inset-0">
+        <Image
+          src={heroPortrait}
+          alt="Arham in a futuristic emerald and teal gaming and AI studio"
+          class="w-full h-full object-cover object-right md:object-center opacity-85"
+          widths={[800, 1280, 1600]}
+          sizes="100vw"
+          loading="eager"
+        />
+        <!-- Sleek Console Glass Gradient Scrim -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#05080a] via-[#05080a]/88 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05080a] via-transparent to-[#05080a]/40"></div>
+      </div>
+
+      <!-- Subtle Floating SVG Orbital HUD -->
+      <div class="hidden lg:block absolute right-[36%] top-8 w-32 h-32 opacity-50 pointer-events-none">
+        <HudSvgArtwork variant="orbital" />
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-2xl p-6 sm:p-10 lg:p-14">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono text-xs mb-6 backdrop-blur-md">
+          <Sparkles class="w-3.5 h-3.5 text-emerald-400" />
+          <span>ARHAM.NET.AU • AGE 11 • AI & GAMING</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+          Gamer. YouTuber.
+          <span class="block mt-1 bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent">
+            AI App Creator.
+          </span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+          Hey, I'm <strong class="text-white">Arham</strong>! I love playing <span class="text-emerald-300">GTA 5</span>, <span class="text-emerald-300">Fortnite</span>, and <span class="text-emerald-300">Minecraft</span>, creating YouTube videos, playing soccer & cricket, and building next-gen apps & websites with AI.
+        </p>
+
+        <!-- Quick Telemetry Pills -->
+        <div class="mt-6 flex flex-wrap gap-2.5 font-mono text-xs">
+          <span class="px-3 py-1.5 rounded-xl bg-black/50 border border-emerald-500/25 text-slate-200 flex items-center gap-1.5">
+            <Cpu class="w-3.5 h-3.5 text-emerald-400" /> Vyrox AI
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-black/50 border border-teal-500/25 text-slate-200 flex items-center gap-1.5">
+            <Home class="w-3.5 h-3.5 text-teal-400" /> Dreamspace AI
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 text-slate-300 flex items-center gap-1.5">
+            <Trophy class="w-3.5 h-3.5 text-emerald-400" /> Soccer & Cricket
+          </span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-display font-bold text-sm tracking-wide shadow-[0_0_28px_rgba(16,185,129,0.35)] hover:shadow-[0_0_38px_rgba(16,185,129,0.55)] hover:scale-[1.02] transition-all"
+          >
+            <span>Explore My AI Builds</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+          <a
+            href="/blog"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl console-glass text-white font-display font-semibold text-sm hover:border-emerald-400/50 hover:text-emerald-300 transition-all"
+          >
+            <BookOpen class="w-4 h-4 text-emerald-400" />
+            <span>Read My Blog</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400 mb-2">
+          // 01. AI CREATIONS
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Apps & Websites Built with AI
+        </h2>
+      </div>
+      <p class="text-sm text-slate-400 max-w-md">
+        Turning ideas into real software using AI learning, modern design, and fast iteration.
+      </p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- VYROX -->
+      <article class="reveal console-glass console-glass-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between hud-brackets">
+        <div>
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-xs text-emerald-300">
+              <Zap class="w-3.5 h-3.5" /> FEATURED APP
+            </span>
+            <span class="font-mono text-xs text-slate-400">ALL-IN-ONE AI</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-black/40 border border-emerald-500/15 mb-6 aspect-[16/9]">
+            <HudSvgArtwork variant="vyrox" />
+          </div>
+
+          <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2.5">
+            <span>Vyrox</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">v1.0</span>
+          </h3>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+            My flagship <strong class="text-white">All-in-One AI App</strong>—designed as a single sleek command center for AI chat, brainstorming, creative workflows, and productivity without switching between a dozen tabs.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-emerald-300 border border-white/10">AI Workflows</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-teal-300 border border-white/10">Smart Hub</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10">Modern UI</span>
+          </div>
+          <a href="/blog/building-vyrox-ai-app" class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300">
+            <span>Read Story</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </article>
+
+      <!-- DREAMSPACE AI -->
+      <article class="reveal console-glass console-glass-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between hud-brackets">
+        <div>
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 font-mono text-xs text-teal-300">
+              <Layers class="w-3.5 h-3.5" /> DESIGN STUDIO
+            </span>
+            <span class="font-mono text-xs text-slate-400">ARCHITECTURE AI</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-black/40 border border-teal-500/15 mb-6 aspect-[16/9]">
+            <HudSvgArtwork variant="dreamspace" />
+          </div>
+
+          <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2.5">
+            <span>Dreamspace AI</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-teal-500/10 text-teal-300 border border-teal-500/20">CONCEPT</span>
+          </h3>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+            An <strong class="text-white">AI House Design</strong> platform inspired by architectural creativity and sandbox building—helping you visualize modern exteriors, futuristic interiors, and dream gaming rooms in seconds.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-teal-300 border border-white/10">House Design</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-emerald-300 border border-white/10">AI Visuals</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10">3D Concepts</span>
+          </div>
+          <a href="/blog/dreamspace-ai-house-designs" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-400 hover:text-teal-300">
+            <span>Read Story</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Future Lab Banner -->
+    <div class="reveal mt-6 console-glass rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-dashed border-emerald-500/30">
+      <div class="flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
+          <Code2 class="w-5 h-5 text-emerald-400" />
+        </div>
+        <div>
+          <h4 class="font-display font-semibold text-white">Always Building More</h4>
+          <p class="text-sm text-slate-400">Experimenting with AI-powered mini-games, web apps, and interactive tools.</p>
+        </div>
+      </div>
+      <a href="/blog" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-emerald-300 hover:border-emerald-400/40 transition-colors shrink-0">
+        Follow Dev Logs →
+      </a>
+    </div>
+  </section>
+
+  <!-- GAMING & SPORTS ARENA -->
+  <section id="gaming" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="reveal mb-10">
+      <div class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400 mb-2">
+        // 02. GAMING & PASSIONS
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        The Arena: Games, YouTube & Sports
+      </h2>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {games.map((game, idx) => (
+        <div class="reveal console-glass console-glass-hover rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">
+                {game.badge}
+              </span>
+              <Gamepad2 class="w-5 h-5 text-teal-400" />
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">{game.name}</h3>
+            <p class="font-mono text-xs text-teal-300/90 mt-1">{game.genre}</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">{game.highlight}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>SLOT 0{idx + 1}</span>
+            <span class="text-emerald-400">ACTIVE</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- YouTube + Soccer & Cricket Strip -->
+    <div class="reveal mt-6 grid gap-5 md:grid-cols-2">
+      <div class="console-glass rounded-2xl p-6 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
+          <Youtube class="w-6 h-6 text-emerald-400" />
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold text-white">YouTuber</h3>
+          <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+            Creating gaming highlights, creative builds, and sharing cool tech & AI discoveries with the community.
+          </p>
+        </div>
+      </div>
+
+      <div class="console-glass rounded-2xl p-6 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center shrink-0">
+          <Trophy class="w-6 h-6 text-teal-400" />
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold text-white">Soccer & Cricket Lover</h3>
+          <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+            When I'm away from the keyboard, you'll find me on the pitch playing soccer or smashing sixes in cricket.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="reveal console-glass rounded-3xl p-6 sm:p-10 lg:p-12 hud-brackets">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <!-- Restyled Portrait -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-emerald-400/30 shadow-[0_0_40px_rgba(16,185,129,0.18)] aspect-[3/4] max-w-sm mx-auto">
+            <Image
+              src={aboutPortrait}
+              alt="Restyled portrait of Arham with gaming headphones"
+              class="w-full h-full object-cover"
+              widths={[480, 720]}
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+              <div class="font-mono text-xs text-emerald-300 flex items-center justify-between">
+                <span>PLAYER: ARHAM</span>
+                <span>AGE: 11</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio & Focus Bars -->
+        <div class="lg:col-span-7">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400 mb-2">
+            // 03. PLAYER PROFILE
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Meet Arham
+          </h2>
+          <p class="mt-4 text-slate-300 leading-relaxed text-base sm:text-lg">
+            I'm an 11-year-old creator obsessed with how games, design, and Artificial Intelligence work together. Whether I'm building <strong class="text-white">Vyrox</strong>, sketching futuristic homes in <strong class="text-white">Dreamspace AI</strong>, recording for YouTube, or playing soccer and cricket, I love learning by building real things.
+          </p>
+
+          <!-- Skill / Interest HUD Bars -->
+          <div class="mt-8 space-y-4">
+            {focusBars.map((item) => (
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-slate-200">{item.label}</span>
+                  <span class="text-emerald-400">{item.level}%</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/5 overflow-hidden border border-white/5">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.5)]"
+                    style={`width: ${item.level}%`}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST BLOG POSTS -->
+  <section id="blog" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400 mb-2">
+          // 04. DEV & GAMING LOGS
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Latest from the Blog
+        </h2>
+      </div>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 text-sm font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+      >
+        <span>View All Posts</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {posts.map((post) => (
+        <a
+          href={`/blog/${post.id}`}
+          class="reveal console-glass console-glass-hover rounded-2xl p-6 flex flex-col justify-between group"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">
+                {post.data.category}
+              </span>
+              <span class="text-slate-400">{post.data.readTime}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition-colors leading-snug">
+              {post.data.title}
+            </h3>
+            <p class="mt-3 text-sm text-slate-400 line-clamp-3 leading-relaxed">
+              {post.data.description}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('en-AU', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}
+            </time>
+            <span class="text-emerald-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Read <ArrowRight class="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

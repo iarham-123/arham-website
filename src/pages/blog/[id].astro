@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} | Arham`} description={post.data.description}>
+  <article class="mx-auto max-w-3xl px-4 pt-12 pb-24 sm:px-6">
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 mb-8 transition-colors"
+    >
+      <ArrowLeft class="w-4 h-4" />
+      <span>BACK TO BLOG</span>
+    </a>
+
+    <header class="console-glass rounded-3xl p-6 sm:p-10 mb-10 hud-brackets">
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs mb-4">
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+          {post.data.category}
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-slate-400">
+          <Calendar class="w-3.5 h-3.5 text-teal-400" />
+          {post.data.pubDate.toLocaleDateString('en-AU', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })}
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-slate-400">
+          <Clock class="w-3.5 h-3.5 text-emerald-400" />
+          {post.data.readTime}
+        </span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+        {post.data.title}
+      </h1>
+      <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+        {post.data.description}
+      </p>
+
+      {post.data.tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-slate-300">
+              <Tag class="w-3 h-3 text-emerald-400" />
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="console-glass rounded-3xl p-6 sm:p-10 prose-arham">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

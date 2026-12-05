@@ -1,0 +1,70 @@
+---
+interface Props {
+  variant: 'vyrox' | 'dreamspace' | 'orbital';
+}
+
+const { variant } = Astro.props;
+---
+
+{variant === 'vyrox' && (
+  <svg viewBox="0 0 320 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="vyroxGrad" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#10B981" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#0D9488" stop-opacity="0.05" />
+      </linearGradient>
+    </defs>
+    <rect x="16" y="16" width="288" height="148" rx="16" fill="url(#vyroxGrad)" stroke="#10B981" stroke-opacity="0.3" />
+    <!-- Neural Network Nodes -->
+    <g stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5">
+      <line x1="72" y1="54" x2="160" y2="90" />
+      <line x1="72" y1="126" x2="160" y2="90" />
+      <line x1="160" y1="90" x2="248" y2="54" />
+      <line x1="160" y1="90" x2="248" y2="126" />
+      <line x1="160" y1="42" x2="160" y2="138" stroke-dasharray="4 4" />
+    </g>
+    <circle cx="72" cy="54" r="10" fill="#05080A" stroke="#10B981" stroke-width="2" />
+    <circle cx="72" cy="126" r="10" fill="#05080A" stroke="#0D9488" stroke-width="2" />
+    <circle cx="248" cy="54" r="10" fill="#05080A" stroke="#10B981" stroke-width="2" />
+    <circle cx="248" cy="126" r="10" fill="#05080A" stroke="#0D9488" stroke-width="2" />
+    <!-- Center Core -->
+    <circle cx="160" cy="90" r="24" fill="#0A1418" stroke="#34D399" stroke-width="2.5" />
+    <path d="M150 82L160 100L170 82" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- HUD Pills -->
+    <rect x="28" y="28" width="64" height="10" rx="5" fill="#10B981" fill-opacity="0.25" />
+    <rect x="228" y="142" width="64" height="10" rx="5" fill="#0D9488" fill-opacity="0.3" />
+  </svg>
+)}
+
+{variant === 'dreamspace' && (
+  <svg viewBox="0 0 320 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dreamGrad" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0D9488" stop-opacity="0.3" />
+        <stop offset="100%" stop-color="#10B981" stop-opacity="0.06" />
+      </linearGradient>
+    </defs>
+    <rect x="16" y="16" width="288" height="148" rx="16" fill="url(#dreamGrad)" stroke="#0D9488" stroke-opacity="0.35" />
+    <!-- Isometric Modern House Wireframe -->
+    <path d="M88 128V74L160 40L232 74V128H88Z" fill="#05080A" fill-opacity="0.7" stroke="#34D399" stroke-width="2" stroke-linejoin="round" />
+    <path d="M160 40V128" stroke="#10B981" stroke-opacity="0.4" stroke-dasharray="4 4" />
+    <rect x="108" y="84" width="32" height="24" rx="3" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-width="1.5" />
+    <rect x="180" y="84" width="32" height="44" rx="3" fill="#0D9488" fill-opacity="0.2" stroke="#2DD4BF" stroke-width="1.5" />
+    <path d="M64 128H256" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" />
+    <!-- Blueprint Dimension Lines -->
+    <path d="M88 142H232" stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="1" />
+    <circle cx="88" cy="142" r="2.5" fill="#2DD4BF" />
+    <circle cx="232" cy="142" r="2.5" fill="#2DD4BF" />
+  </svg>
+)}
+
+{variant === 'orbital' && (
+  <svg viewBox="0 0 240 240" class="w-full h-full animate-float-slow" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="120" cy="120" r="92" stroke="#10B981" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="6 6" />
+    <circle cx="120" cy="120" r="68" stroke="#0D9488" stroke-opacity="0.35" stroke-width="1.5" />
+    <polygon points="120,38 190,79 190,161 120,202 50,161 50,79" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5" fill="#10B981" fill-opacity="0.04" />
+    <circle cx="120" cy="38" r="4" fill="#34D399" />
+    <circle cx="190" cy="161" r="4" fill="#2DD4BF" />
+    <circle cx="50" cy="161" r="4" fill="#10B981" />
+  </svg>
+)}

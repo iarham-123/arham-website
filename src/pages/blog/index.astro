@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { ArrowRight, BookOpen } from 'lucide-astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['All', 'AI & Apps', 'Gaming', 'Life & Sports'];
+---
+
+<BaseLayout
+  title="Blog | Arham"
+  description="Random thoughts, dev logs, AI experiments, and gaming stories by Arham."
+>
+  <section class="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 lg:px-8">
+    <div class="console-glass rounded-3xl p-8 sm:p-10 mb-10 hud-brackets">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-xs text-emerald-300 mb-4">
+        <BookOpen class="w-3.5 h-3.5" />
+        <span>ARHAM'S BLOG</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        Notes on Gaming, AI & Building Stuff
+      </h1>
+      <p class="mt-3 text-slate-300 max-w-2xl text-base sm:text-lg">
+        Occasional posts about my AI projects like Vyrox and Dreamspace AI, favorite games, YouTube, and sports.
+      </p>
+
+      <!-- Category Filter Pills -->
+      <div class="mt-6 flex flex-wrap gap-2" id="blog-filters">
+        {categories.map((cat, index) => (
+          <button
+            type="button"
+            data-category={cat}
+            class={`filter-btn px-4 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
+              index === 0
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                : 'bg-white/5 text-slate-300 border border-white/10 hover:border-emerald-400/30 hover:text-white'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="blog-grid">
+      {posts.map((post) => (
+        <a
+          href={`/blog/${post.id}`}
+          data-post-category={post.data.category}
+          class="blog-card console-glass console-glass-hover rounded-2xl p-6 flex flex-col justify-between group"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">
+                {post.data.category}
+              </span>
+              <span class="text-slate-400">{post.data.readTime}</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition-colors leading-snug">
+              {post.data.title}
+            </h2>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              {post.data.description}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('en-AU', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}
+            </time>
+            <span class="text-emerald-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Read <ArrowRight class="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.blog-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-category');
+
+      buttons.forEach((b) => {
+        b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-400/40');
+        b.classList.add('bg-white/5', 'text-slate-300', 'border-white/10');
+      });
+      btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-400/40');
+      btn.classList.remove('bg-white/5', 'text-slate-300', 'border-white/10');
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-post-category');
+        if (selected === 'All' || cat === selected) {
+          (card as HTMLElement).style.display = 'flex';
+        } else {
+          (card as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
